@@ -119,6 +119,7 @@ body.home-page nav#TableOfContents { display: none; }
 </style>
 
 {{ if .IsHome }}<script>document.documentElement.classList.add('home-page');document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('home-page');});</script>{{ end }}
+{{ if or (eq .Kind "taxonomy") (eq .Kind "term") }}<meta name="robots" content="noindex, follow">{{ end }}
 
 <!-- Favicon: PNG for Google Search + browser tabs -->
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
